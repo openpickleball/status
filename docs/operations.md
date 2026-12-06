@@ -1,0 +1,81 @@
+# Running the status page
+
+How the OPEN status page works, how to post an incident or a maintenance notice, who can post them, and how alerts reach maintainers. The decision behind the page is recorded in the backend repository (openpickleball/backend#139).
+
+## How it works
+
+- Every 5 minutes, the Uptime CI workflow checks each component in `.upptimerc.yml` and commits the result to `history/`. The page at [status.openpb.org](https://status.openpb.org) is a static site built from those stored results, so it keeps working while OPEN is down, and visitors never reach the checks.
+- Each component is up, degraded, or down. Nothing else about OPEN's services is public: no hostnames other than the public URLs, no versions, no error details, and never a database, cache, worker, host, or region.
+- When a check fails, Upptime opens an issue in this repository for that component, labeled `status` and the component's slug, and closes it when the component is back. That issue is the public incident. Upptime locks it, so only people with write access can add updates.
+- Until OPEN opens to players (openpickleball/backend#68), the page is labeled "not yet launched". Remove the label from `status-website` in `.upptimerc.yml` in the same week OPEN opens.
+
+## Who may post
+
+Only people with write access to this repository post incidents and maintenance notices, because a label is all it takes to put an issue on the page:
+
+- The organization owners.
+- The `maintainers` team, with the Write role.
+
+No other team gets access to this repository, not even triage: the triage role can add labels, and so could publish an incident. Never add an issue template or form that applies the `status` or `maintenance` label, since a template's labels apply for anyone who opens an issue with it.
+
+## Post an incident
+
+Upptime opens an incident on its own when a check fails. Post one by hand when something is wrong that the checks can't see, such as wrong ratings or slow email.
+
+1. Open an issue in this repository. Title it with what people notice, in plain words, for example "Rating updates are delayed". Describe the effect on players, organizers, and partners. Never include a hostname, version, error message, stack trace, or anything about a player.
+2. Add the label `status` and the label for each affected component: `results-api`, `ratings-api`, `rating-updates`, `web-app`, `partner-docs`, or `developer-site`. Create a component label the first time it is needed.
+3. Lock the conversation right away (Lock conversation, in the issue's sidebar). The page shows every comment on the issue, so an unlocked issue lets anyone post on the status page.
+4. Post each update as a comment: what is known, what is being done, and when the next update comes.
+5. When it is fixed, post a last comment that says so and close the issue.
+
+For a security incident, follow the backend's incident response plan (`docs/security/incident-response.md` in openpickleball/backend) first. Its disclosure decision says what may be posted here, and when.
+
+## Post a maintenance notice
+
+A maintenance notice tells people about planned work. During the window, Upptime does not open incidents for the components it names.
+
+1. Open an issue in this repository, titled with what will happen, for example "Planned maintenance: Results API and Ratings API".
+2. Add the label `maintenance`.
+3. Start the body with this block (times in UTC, ISO 8601), then describe the work in plain words:
+
+   ```
+   <!--
+   start: 2027-01-15T02:00:00Z
+   end: 2027-01-15T03:00:00Z
+   expectedDown: results-api, ratings-api
+   expectedDegraded: rating-updates
+   -->
+   ```
+
+   List component slugs, comma separated. Leave out a line that does not apply.
+4. Lock the conversation.
+
+Upptime closes the issue when the end time passes. If the work ends early, close it yourself. If it runs over, change the `end` time.
+
+## Alerts to maintainers
+
+- Every incident Upptime opens is a new issue here. Maintainers watch this repository (Watch, then All Activity, or Custom with Issues) to get an email or a GitHub notification for each one.
+- Upptime can also send an email or a chat message when a component goes down and comes back. Each channel is turned on by setting its secrets under Settings, Secrets and variables, Actions, in this repository. Never write a value in a file here.
+  - Email over SMTP: `NOTIFICATION_EMAIL` (set to `true`), `NOTIFICATION_EMAIL_FROM`, `NOTIFICATION_EMAIL_TO`, `NOTIFICATION_EMAIL_SMTP` (set to `true`), `NOTIFICATION_EMAIL_SMTP_HOST`, `NOTIFICATION_EMAIL_SMTP_PORT`, `NOTIFICATION_EMAIL_SMTP_USERNAME`, and `NOTIFICATION_EMAIL_SMTP_PASSWORD`.
+  - Slack: `NOTIFICATION_SLACK` (set to `true`) and `NOTIFICATION_SLACK_WEBHOOK_URL`.
+  - Discord: `NOTIFICATION_DISCORD_WEBHOOK_URL`.
+- The workflows pass only the secrets listed under `secrets` in `.upptimerc.yml`. To use another Upptime channel, add its names there and in the `SECRETS_CONTEXT` line of `uptime.yml`, `response-time.yml`, and `setup.yml`, in one pull request.
+
+## Workflows and permissions
+
+- The workflows run with the repository's own `GITHUB_TOKEN`. No personal access token is needed. Each workflow reads only at the top level, and each job is given only what it needs: `contents: write` to commit results and publish the page, and `issues: write` for the uptime check that opens and closes incidents.
+- The uptime, response time, graphs, and summary workflows commit straight to `main`, and the site workflows push the built page to the `gh-pages` branch. A branch rule on either branch must let GitHub Actions push without a pull request.
+- Every action is pinned to a full commit SHA, with its version in a comment.
+
+## Upgrading Upptime
+
+Upptime's own template update and self-update workflows are left out, because they rewrite the workflows and would drop the pins and permissions. To upgrade:
+
+1. Read the release notes of [upptime/uptime-monitor](https://github.com/upptime/uptime-monitor/releases) and compare the [template's workflows](https://github.com/upptime/upptime/tree/master/.github/workflows) with the ones here.
+2. In a pull request, update the pinned SHAs and version comments, and carry over any change the new version needs.
+
+The page itself is built from the `@upptime/status-page` npm package, which the site command installs at its latest version on every build. Upptime has no way to pin it.
+
+## License
+
+This repository's text, including incident and maintenance text, is licensed under CC BY 4.0 (`LICENSE`). The configuration and workflows are adapted from the Upptime template and stay under its MIT license (`LICENSE-MIT`).
