@@ -22,10 +22,12 @@ No other team gets access to this repository, not even triage: the triage role c
 
 Upptime opens an incident on its own when a check fails. Post one by hand when something is wrong that the checks can't see, such as wrong ratings or slow email.
 
-1. Open an issue in this repository. Title it with what people notice, in plain words, for example "Rating updates are delayed". Describe the effect on players, organizers, and partners. Never include a hostname, version, error message, stack trace, or anything about a player.
+1. Open an issue in this repository. Title it with what people notice, in plain words, for example "Rating updates are delayed". The page shows the title and the comments, not the issue's body.
 2. Add the label `status` and the label for each affected component: `results-api`, `ratings-api`, `rating-updates`, `web-app`, `partner-docs`, or `developer-site`. Create a component label the first time it is needed.
 3. Lock the conversation right away (Lock conversation, in the issue's sidebar). The page shows every comment on the issue, so an unlocked issue lets anyone post on the status page.
-4. Post each update as a comment: what is known, what is being done, and when the next update comes.
+4. Post the first update as a comment: the effect on players, organizers, and partners. Post each later update as a comment too: what is known, what is being done, and when the next update comes. Never include a hostname, version, error message, stack trace, or anything about a player.
+
+Upptime treats an open issue with `status` and a component's label as that component's incident. If the component's check goes down and then recovers while your issue is open, Upptime comments on your issue and closes it. Reopen it if the problem is not over.
 5. When it is fixed, post a last comment that says so and close the issue.
 
 For a security incident, follow the backend's incident response plan (`docs/security/incident-response.md` in openpickleball/backend) first. Its disclosure decision says what may be posted here, and when.
@@ -36,7 +38,7 @@ A maintenance notice tells people about planned work. During the window, Upptime
 
 1. Open an issue in this repository, titled with what will happen, for example "Planned maintenance: Results API and Ratings API".
 2. Add the label `maintenance`.
-3. Start the body with this block (times in UTC, ISO 8601), then describe the work in plain words:
+3. Start the body with this block (times in UTC, ISO 8601):
 
    ```
    <!--
@@ -47,7 +49,7 @@ A maintenance notice tells people about planned work. During the window, Upptime
    -->
    ```
 
-   List component slugs, comma separated. Leave out a line that does not apply.
+   List component slugs, comma separated. Leave out a line that does not apply. The page does not show the body, so describe the work in plain words in a comment.
 4. Lock the conversation.
 
 Upptime closes the issue when the end time passes. If the work ends early, close it yourself. If it runs over, change the `end` time.
@@ -63,7 +65,7 @@ Upptime closes the issue when the end time passes. If the work ends early, close
 
 ## Workflows and permissions
 
-- The workflows run with the repository's own `GITHUB_TOKEN`. No personal access token is needed. Each workflow reads only at the top level, and each job is given only what it needs: `contents: write` to commit results and publish the page, and `issues: write` for the uptime check that opens and closes incidents.
+- The workflows run with the repository's own `GITHUB_TOKEN`. No personal access token is needed. Each workflow reads only at the top level, and each job is given only what it needs: `contents: write` to commit results and publish the page, and `issues: write` for the jobs that run the status check (uptime, response time, and setup), which open and close incidents and close finished maintenance notices. The summary job only reads issues.
 - The uptime, response time, graphs, and summary workflows commit straight to `main`, and the site workflows push the built page to the `gh-pages` branch. A branch rule on either branch must let GitHub Actions push without a pull request.
 - Every action is pinned to a full commit SHA, with its version in a comment.
 
