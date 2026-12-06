@@ -1,0 +1,113 @@
+# Upptime configuration for the OPEN status page (openpickleball/backend#139).
+# Reference: https://upptime.js.org/docs/configuration
+#
+# Only public URLs belong here. Never add a database, cache, worker, host,
+# region, or any other piece of infrastructure: the page shows OPEN's public
+# services, not how they run.
+
+owner: openpickleball
+repo: status
+
+# Every check runs every 5 minutes, the shortest GitHub Actions schedule.
+# Each component shows up, degraded, or down.
+sites:
+  # Both API components read the backend readiness check. It answers 200
+  # when the API can serve requests and 503 when it cannot.
+  - name: Results API
+    slug: results-api
+    url: https://api.openpb.org/api/v1/health/ready
+    expectedStatusCodes:
+      - 200
+    icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
+  - name: Ratings API
+    slug: ratings-api
+    url: https://api.openpb.org/api/v1/health/ready
+    expectedStatusCodes:
+      - 200
+    icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
+  # The public rating status (openpickleball/backend#140). It always answers
+  # 200; its status is "delayed" when confirmed matches wait too long for
+  # ratings, which shows here as degraded.
+  - name: Rating updates
+    slug: rating-updates
+    url: https://api.openpb.org/api/v1/status/ratings
+    expectedStatusCodes:
+      - 200
+    __dangerous__body_degraded: '"status": "delayed"'
+    icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
+  - name: Web app
+    slug: web-app
+    url: https://app.openpb.org
+    icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
+  - name: Partner docs
+    slug: partner-docs
+    url: https://partner.openpb.org
+    icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
+  - name: Developer site
+    slug: developer-site
+    url: https://dev.openpb.org
+    icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
+
+# The only secrets the workflows pass to Upptime. Each is read from this
+# repository's secrets; never write a value here. docs/operations.md says
+# which to set. The workflows list the same names: change both together.
+secrets:
+  - NOTIFICATION_EMAIL
+  - NOTIFICATION_EMAIL_FROM
+  - NOTIFICATION_EMAIL_TO
+  - NOTIFICATION_EMAIL_SMTP
+  - NOTIFICATION_EMAIL_SMTP_HOST
+  - NOTIFICATION_EMAIL_SMTP_PORT
+  - NOTIFICATION_EMAIL_SMTP_USERNAME
+  - NOTIFICATION_EMAIL_SMTP_PASSWORD
+  - NOTIFICATION_SLACK
+  - NOTIFICATION_SLACK_WEBHOOK_URL
+  - NOTIFICATION_DISCORD_WEBHOOK_URL
+
+status-website:
+  cname: status.openpb.org
+  logoUrl: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
+  name: OPEN status (not yet launched)
+  introTitle: "**Not yet launched.** OPEN is not open to players yet."
+  introMessage: >-
+    This page is a preview of the status of OPEN, the Open Pickleball
+    Evaluation Network. Until OPEN opens to players, an outage here affects
+    testing only. Incidents and maintenance notices are posted in the
+    [status repository](https://github.com/openpickleball/status/issues).
+  navbar:
+    - title: Status
+      href: /
+    - title: Incidents
+      href: https://github.com/openpickleball/status/issues
+    - title: GitHub
+      href: https://github.com/openpickleball/status
+
+# The workflows run with the repository's own token and cannot change the
+# repository's settings, so Upptime must not try.
+skipDescriptionUpdate: true
+skipTopicsUpdate: true
+skipHomepageUpdate: true
+skipPoweredByReadme: true
+# Keep every status issue, also short ones, as the record of what happened.
+skipDeleteIssues: true
+
+commitPrefixStatusUp: "[up]"
+commitPrefixStatusDown: "[down]"
+commitPrefixStatusDegraded: "[degraded]"
+commitMessages:
+  commitAuthorName: github-actions[bot]
+  commitAuthorEmail: 41898282+github-actions[bot]@users.noreply.github.com
+  signoff: true
+  readmeContent: "Update the status summary in the README [skip ci] [upptime]"
+  summaryJson: "Update the status summary [skip ci] [upptime]"
+  graphsUpdate: "Update the response time graphs [skip ci] [upptime]"
+
+i18n:
+  up: Up
+  down: Down
+  degraded: Degraded
+  liveStatus: Live status
+  allSystemsOperational: All systems operational
+  degradedPerformance: Degraded performance
+  completeOutage: Complete outage
+  partialOutage: Partial outage
