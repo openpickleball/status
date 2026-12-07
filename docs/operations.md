@@ -23,7 +23,7 @@ No other team gets access to this repository, not even triage: the triage role c
 Upptime opens an incident on its own when a check fails. Post one by hand when something is wrong that the checks can't see, such as wrong ratings or slow email.
 
 1. Open an issue in this repository. Title it with what people notice, in plain words, for example "Rating updates are delayed". The page shows the title and the comments, not the issue's body.
-2. Add the label `status` and the label for each affected component: `results-api`, `ratings-api`, `rating-updates`, `web-app`, `partner-docs`, or `developer-site`. Create a component label the first time it is needed.
+2. Add the label `status` and the label for each affected component: `results-api`, `ratings-api`, `rating-updates`, `web-app`, or `developer-site`. Create a component label the first time it is needed.
 3. Lock the conversation right away (Lock conversation, in the issue's sidebar). The page shows every comment on the issue, so an unlocked issue lets anyone post on the status page.
 4. Post the first update as a comment: the effect on players, organizers, and partners. Post each later update as a comment too: what is known, what is being done, and when the next update comes. Never include a hostname, version, error message, stack trace, or anything about a player.
 
@@ -57,10 +57,18 @@ Upptime closes the issue when the end time passes. If the work ends early, close
 ## Alerts to maintainers
 
 - Every incident Upptime opens is a new issue here. Maintainers watch this repository (Watch, then All Activity, or Custom with Issues) to get an email or a GitHub notification for each one.
-- Upptime can also send an email or a chat message when a component goes down and comes back. Each channel is turned on by setting its secrets under Settings, Secrets and variables, Actions, in this repository. Never write a value in a file here.
-  - Email over SMTP: `NOTIFICATION_EMAIL` (set to `true`), `NOTIFICATION_EMAIL_FROM`, `NOTIFICATION_EMAIL_TO`, `NOTIFICATION_EMAIL_SMTP` (set to `true`), `NOTIFICATION_EMAIL_SMTP_HOST`, `NOTIFICATION_EMAIL_SMTP_PORT`, `NOTIFICATION_EMAIL_SMTP_USERNAME`, and `NOTIFICATION_EMAIL_SMTP_PASSWORD`.
-  - Slack: `NOTIFICATION_SLACK` (set to `true`) and `NOTIFICATION_SLACK_WEBHOOK_URL`.
-  - Discord: `NOTIFICATION_DISCORD_WEBHOOK_URL`.
+- Upptime also emails maintainers when a component goes down and when it comes back. It sends through Resend over SMTP, from OPEN's sending domain `mail.openpb.org` (the backend's `docs/email.md`). Email is off until all of these repository secrets are set (Settings, Secrets and variables, Actions, Repository secrets). Never write a value in a file here.
+
+  | Secret | Value |
+  | --- | --- |
+  | `NOTIFICATION_EMAIL_SMTP` | `true` (turns email on) |
+  | `NOTIFICATION_EMAIL_SMTP_HOST` | `smtp.resend.com` |
+  | `NOTIFICATION_EMAIL_SMTP_PORT` | `587` (STARTTLS) |
+  | `NOTIFICATION_EMAIL_SMTP_USERNAME` | `resend` |
+  | `NOTIFICATION_EMAIL_SMTP_PASSWORD` | A Resend API key with sending access only, limited to the `mail.openpb.org` domain. Make a new key for this repository; do not reuse the backend's `RESEND_API_KEY`, so either can be revoked alone. |
+  | `NOTIFICATION_EMAIL_FROM` | `OPEN status <status@mail.openpb.org>` |
+  | `NOTIFICATION_EMAIL_TO` | The maintainers' address or addresses, comma separated |
+
 - The workflows pass only the secrets listed under `secrets` in `.upptimerc.yml`. To use another Upptime channel, add its names there and in the `SECRETS_CONTEXT` line of `uptime.yml`, `response-time.yml`, and `setup.yml`, in one pull request.
 
 ## Workflows and permissions
@@ -80,4 +88,4 @@ The page itself is built from the `@upptime/status-page` npm package, which the 
 
 ## License
 
-This repository's text, including incident and maintenance text, is licensed under CC BY 4.0 (`LICENSE`). The configuration and workflows are adapted from the Upptime template and stay under its MIT license (`LICENSE-MIT`).
+This repository is licensed under Apache-2.0 (`LICENSE`). The configuration and workflows are adapted from the Upptime template, whose MIT notice is kept in `LICENSE-MIT`.

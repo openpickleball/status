@@ -17,7 +17,7 @@ The table below is updated by the Summary CI workflow.
 
 ## License
 
-The text in this repository, including incident and maintenance text, is licensed under [CC BY 4.0](LICENSE). The configuration and workflows are adapted from the [Upptime](https://github.com/upptime/upptime) template and stay under its [MIT license](LICENSE-MIT). See [how OPEN is licensed](https://github.com/openpickleball/.github/blob/main/LICENSING.md).
+This repository is licensed under [Apache-2.0](LICENSE). Its configuration and workflows are adapted from the [Upptime](https://github.com/upptime/upptime) template, whose [MIT notice](LICENSE-MIT) is kept. See [how OPEN is licensed](https://github.com/openpickleball/.github/blob/main/LICENSING.md).
 
 ## Contributing
 
