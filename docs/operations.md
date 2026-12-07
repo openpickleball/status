@@ -23,7 +23,7 @@ No other team gets access to this repository, not even triage: the triage role c
 Upptime opens an incident on its own when a check fails. Post one by hand when something is wrong that the checks can't see, such as wrong ratings or slow email.
 
 1. Open an issue in this repository. Title it with what people notice, in plain words, for example "Rating updates are delayed". The page shows the title and the comments, not the issue's body.
-2. Add the label `status` and the label for each affected component: `results-api`, `ratings-api`, `rating-updates`, `web-app`, `partner-docs`, or `developer-site`. Create a component label the first time it is needed.
+2. Add the label `status` and the label for each affected component: `results-api`, `ratings-api`, `rating-updates`, `web-app`, or `developer-site`. Create a component label the first time it is needed.
 3. Lock the conversation right away (Lock conversation, in the issue's sidebar). The page shows every comment on the issue, so an unlocked issue lets anyone post on the status page.
 4. Post the first update as a comment: the effect on players, organizers, and partners. Post each later update as a comment too: what is known, what is being done, and when the next update comes. Never include a hostname, version, error message, stack trace, or anything about a player.
 
@@ -57,17 +57,25 @@ Upptime closes the issue when the end time passes. If the work ends early, close
 ## Alerts to maintainers
 
 - Every incident Upptime opens is a new issue here. Maintainers watch this repository (Watch, then All Activity, or Custom with Issues) to get an email or a GitHub notification for each one.
-- Upptime can also send an email or a chat message when a component goes down and comes back. Each channel is turned on by setting its secrets under Settings, Secrets and variables, Actions, in this repository. Never write a value in a file here.
-  - Email over SMTP: `NOTIFICATION_EMAIL` (set to `true`), `NOTIFICATION_EMAIL_FROM`, `NOTIFICATION_EMAIL_TO`, `NOTIFICATION_EMAIL_SMTP` (set to `true`), `NOTIFICATION_EMAIL_SMTP_HOST`, `NOTIFICATION_EMAIL_SMTP_PORT`, `NOTIFICATION_EMAIL_SMTP_USERNAME`, and `NOTIFICATION_EMAIL_SMTP_PASSWORD`.
-  - Slack: `NOTIFICATION_SLACK` (set to `true`) and `NOTIFICATION_SLACK_WEBHOOK_URL`.
-  - Discord: `NOTIFICATION_DISCORD_WEBHOOK_URL`.
-- The workflows pass only the secrets listed under `secrets` in `.upptimerc.yml`. To use another Upptime channel, add its names there and in the `SECRETS_CONTEXT` line of `uptime.yml`, `response-time.yml`, and `setup.yml`, in one pull request.
+- Upptime also emails the maintainers when a component goes down and when it comes back. Email is the only alert channel: no alert goes to a chat service (openpickleball/backend ADR 0112). The email goes through Resend SMTP from the sending domain `mail.openpb.org` (the backend's `docs/email.md`).
+- Turn it on by setting these secrets under Settings, Secrets and variables, Actions, in this repository. Never write a value in a file here.
+  - `NOTIFICATION_EMAIL_SMTP`: `true`.
+  - `NOTIFICATION_EMAIL_SMTP_HOST`: `smtp.resend.com`.
+  - `NOTIFICATION_EMAIL_SMTP_PORT`: `587`. Upptime upgrades the connection with STARTTLS on this port; it cannot use port 465.
+  - `NOTIFICATION_EMAIL_SMTP_USERNAME`: `resend`.
+  - `NOTIFICATION_EMAIL_SMTP_PASSWORD`: a Resend API key made only for this repository, with sending access only and limited to `mail.openpb.org`. Never reuse the backend's key, so either can be rotated or revoked alone.
+  - `NOTIFICATION_EMAIL_FROM`: an address at `mail.openpb.org`, such as `status@mail.openpb.org`.
+  - `NOTIFICATION_EMAIL_TO`: the maintainers' address.
+- With these secrets unset, no email is sent, and the incident issues are the only alert.
+- The workflows pass only the secrets listed under `secrets` in `.upptimerc.yml`. Changing that list means changing it there and in the `SECRETS_CONTEXT` line of `uptime.yml`, `response-time.yml`, and `setup.yml`, in one pull request. Adding a chat channel needs a new decision first (ADR 0112).
 
 ## Workflows and permissions
 
 - The workflows run with the repository's own `GITHUB_TOKEN`. No personal access token is needed. Each workflow reads only at the top level, and each job is given only what it needs: `contents: write` to commit results and publish the page, and `issues: write` for the jobs that run the status check (uptime, response time, and setup), which open and close incidents and close finished maintenance notices. The summary job only reads issues.
 - The uptime, response time, graphs, and summary workflows commit straight to `main`, and the site workflows push the built page to the `gh-pages` branch. A branch rule on either branch must let GitHub Actions push without a pull request.
 - Every action is pinned to a full commit SHA, with its version in a comment.
+- The organization allows only the actions on its allowed list, and requires SHA pins. `upptime/uptime-monitor` and `peaceiris/actions-gh-pages` must be on that list, at the SHAs the workflows pin. A run that fails at startup, with no jobs, usually means one of them is missing. A change to a pinned SHA needs the same change on that list before it merges.
+- GitHub Pages serves the page from the `gh-pages` branch, at its root, with the custom domain `status.openpb.org`. The site workflows create that branch on their first run.
 
 ## Upgrading Upptime
 
@@ -80,4 +88,4 @@ The page itself is built from the `@upptime/status-page` npm package, which the 
 
 ## License
 
-This repository's text, including incident and maintenance text, is licensed under CC BY 4.0 (`LICENSE`). The configuration and workflows are adapted from the Upptime template and stay under its MIT license (`LICENSE-MIT`).
+This repository is licensed under Apache-2.0 (`LICENSE`). The configuration and workflows are adapted from the Upptime template, and Upptime's MIT notice is kept in `LICENSE-MIT`.

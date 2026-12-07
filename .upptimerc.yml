@@ -39,20 +39,20 @@ sites:
     slug: web-app
     url: https://app.openpb.org
     icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
-  - name: Partner docs
-    slug: partner-docs
-    url: https://partner.openpb.org
-    icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
+  # Partner docs (https://partner.openpb.org) is left off until that site is
+  # served (openpickleball/backend#184, #304). Then add it back here, checked
+  # like the Web app, with the slug partner-docs.
   - name: Developer site
     slug: developer-site
     url: https://dev.openpb.org
     icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
 
-# The only secrets the workflows pass to Upptime. Each is read from this
-# repository's secrets; never write a value here. docs/operations.md says
-# which to set. The workflows list the same names: change both together.
+# The only secrets the workflows pass to Upptime: maintainer alerts go by
+# email only, through Resend SMTP (openpickleball/backend ADR 0112). Each is
+# read from this repository's secrets; never write a value here.
+# docs/operations.md says which to set. The workflows list the same names:
+# change both together.
 secrets:
-  - NOTIFICATION_EMAIL
   - NOTIFICATION_EMAIL_FROM
   - NOTIFICATION_EMAIL_TO
   - NOTIFICATION_EMAIL_SMTP
@@ -60,9 +60,6 @@ secrets:
   - NOTIFICATION_EMAIL_SMTP_PORT
   - NOTIFICATION_EMAIL_SMTP_USERNAME
   - NOTIFICATION_EMAIL_SMTP_PASSWORD
-  - NOTIFICATION_SLACK
-  - NOTIFICATION_SLACK_WEBHOOK_URL
-  - NOTIFICATION_DISCORD_WEBHOOK_URL
 
 status-website:
   cname: status.openpb.org
