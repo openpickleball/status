@@ -71,11 +71,12 @@ Upptime closes the issue when the end time passes. If the work ends early, close
 
 ## Workflows and permissions
 
-- The workflows run with the repository's own `GITHUB_TOKEN`. No personal access token is needed. Each workflow reads only at the top level, and each job is given only what it needs: `contents: write` to commit results and publish the page, and `issues: write` for the jobs that run the status check (uptime, response time, and setup), which open and close incidents and close finished maintenance notices. The summary job only reads issues.
-- The uptime, response time, graphs, and summary workflows commit straight to `main`, and the site workflows push the built page to the `gh-pages` branch. A branch rule on either branch must let GitHub Actions push without a pull request.
+- The workflows run with the repository's own `GITHUB_TOKEN`. No personal access token is needed. Each workflow reads only at the top level, and each job is given only what it needs: `contents: write` to commit results, `pages: write` and `id-token: write` only in the deploy jobs that publish the page, and `issues: write` for the jobs that run the status check (uptime, response time, and setup), which open and close incidents and close finished maintenance notices. The summary job only reads issues.
+- The uptime, response time, graphs, summary, and setup workflows commit straight to `main`. A branch rule on `main` must let GitHub Actions push without a pull request.
+- The site and setup workflows build the page, upload it with `actions/upload-pages-artifact`, and publish it with `actions/deploy-pages` through the `github-pages` environment. There is no `gh-pages` branch (openpickleball/backend ADR 0112).
 - Every action is pinned to a full commit SHA, with its version in a comment.
-- The organization allows only the actions on its allowed list, and requires SHA pins. `upptime/uptime-monitor` and `peaceiris/actions-gh-pages` must be on that list, at the SHAs the workflows pin. A run that fails at startup, with no jobs, usually means one of them is missing. A change to a pinned SHA needs the same change on that list before it merges.
-- GitHub Pages serves the page from the `gh-pages` branch, at its root, with the custom domain `status.openpb.org`. The site workflows create that branch on their first run.
+- The organization allows only the actions on its allowed list, and requires SHA pins. `upptime/uptime-monitor` must be on that list, at the SHA the workflows pin. The GitHub Pages actions are GitHub-owned, which the organization allows. A run that fails at startup, with no jobs, usually means an action is missing from the list. A change to a pinned SHA needs the same change on that list before it merges.
+- GitHub Pages uses GitHub Actions as its source (Settings, Pages, Build and deployment), with the custom domain `status.openpb.org` set there. The `CNAME` file is not what sets the domain for an Actions deployment. If the `github-pages` environment has deployment branch rules, they must allow `main`.
 
 ## Upgrading Upptime
 
