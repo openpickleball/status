@@ -1,7 +1,7 @@
 url: https://api.openpb.org/api/v1/status/ratings
-status: up
-code: 200
-responseTime: 371
-lastUpdated: 2026-12-08T02:36:26.826Z
+status: down
+code: 503
+responseTime: 282
+lastUpdated: 2026-12-08T02:54:46.139Z
 startTime: 2026-12-08T02:36:26.453Z
 generator: Upptime <https://github.com/upptime/upptime>
