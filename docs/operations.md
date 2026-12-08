@@ -72,6 +72,13 @@ Upptime closes the issue when the end time passes. If the work ends early, close
 ## Workflows and permissions
 
 - The workflows run with the repository's own `GITHUB_TOKEN`. No personal access token is needed. Each workflow reads only at the top level, and each job is given only what it needs: `contents: write` to commit results, `pages: write` and `id-token: write` only in the deploy jobs that publish the page, and `issues: write` for the jobs that run the status check (uptime, response time, and setup), which open and close incidents and close finished maintenance notices. The summary job only reads issues.
+- Uptime CI runs every 5 minutes. The daily workflows run at odd minutes, never at the top of the hour, when GitHub starts the most scheduled runs and delays or drops some (openpickleball/backend#544). Times are UTC:
+  - Response Time CI: 23:17 (`17 23 * * *`).
+  - Summary CI: 00:23 (`23 0 * * *`).
+  - Graphs CI: 00:37 (`37 0 * * *`).
+  - Static Site CI: 01:43 (`43 1 * * *`).
+
+  Each workflow's `schedule` is the only place its time is set: nothing here regenerates the workflows, so `.upptimerc.yml` has no `workflowSchedule`. Give a new daily schedule its own odd minute, so no two start together.
 - The uptime, response time, graphs, summary, and setup workflows commit straight to `main`. A branch rule on `main` must let GitHub Actions push without a pull request.
 - The site and setup workflows build the page, upload it with `actions/upload-pages-artifact`, and publish it with `actions/deploy-pages` through the `github-pages` environment. There is no `gh-pages` branch (openpickleball/backend ADR 0112).
 - Every action is pinned to a full commit SHA, with its version in a comment.
@@ -83,7 +90,7 @@ Upptime closes the issue when the end time passes. If the work ends early, close
 Upptime's own template update and self-update workflows are left out, because they rewrite the workflows and would drop the pins and permissions. To upgrade:
 
 1. Read the release notes of [upptime/uptime-monitor](https://github.com/upptime/uptime-monitor/releases) and compare the [template's workflows](https://github.com/upptime/upptime/tree/master/.github/workflows) with the ones here.
-2. In a pull request, update the pinned SHAs and version comments, and carry over any change the new version needs.
+2. In a pull request, update the pinned SHAs and version comments, and carry over any change the new version needs. Keep the schedules here (see "Workflows and permissions"), not the template's top-of-the-hour times.
 
 The page itself is built from the `@upptime/status-page` npm package, which the site command installs at its latest version on every build. Upptime has no way to pin it.
 
