@@ -39,9 +39,10 @@ sites:
     slug: web-app
     url: https://app.openpb.org
     icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
-  # Partner docs (https://partner.openpb.org) is left off until that site is
-  # served (openpickleball/backend#184, #304). Then add it back here, checked
-  # like the Web app, with the slug partner-docs.
+  - name: Partner docs
+    slug: partner-docs
+    url: https://partner.openpb.org
+    icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
   - name: Developer site
     slug: developer-site
     url: https://dev.openpb.org
