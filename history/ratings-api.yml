@@ -1,7 +1,7 @@
 url: https://api.openpb.org/api/v1/health/ready
 status: up
 code: 200
-responseTime: 213
-lastUpdated: 2026-12-10T02:01:41.460Z
+responseTime: 179
+lastUpdated: 2026-12-10T11:18:15.341Z
 startTime: 2026-12-08T02:36:25.986Z
 generator: Upptime <https://github.com/upptime/upptime>
