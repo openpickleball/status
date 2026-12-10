@@ -72,7 +72,7 @@ Upptime closes the issue when the end time passes. If the work ends early, close
 ## Workflows and permissions
 
 - The workflows run with the repository's own `GITHUB_TOKEN`. No personal access token is needed. Each workflow reads only at the top level, and each job is given only what it needs: `contents: write` to commit results, `pages: write` and `id-token: write` only in the deploy jobs that publish the page, and `issues: write` for the jobs that run the status check (uptime, response time, and setup), which open and close incidents and close finished maintenance notices. The summary job only reads issues.
-- Uptime CI runs every 5 minutes. The daily workflows run at odd minutes, never at the top of the hour, when GitHub starts the most scheduled runs and delays or drops some (openpickleball/backend#544). Times are UTC:
+- Uptime CI runs every 5 minutes, at 1, 6, 11, and so on past the hour (`1-59/5 * * * *`). The daily workflows run at odd minutes. No schedule starts at the top of the hour, when GitHub starts the most scheduled runs and delays or drops some (openpickleball/backend#544). Times are UTC:
   - Response Time CI: 23:17 (`17 23 * * *`).
   - Summary CI: 00:23 (`23 0 * * *`).
   - Graphs CI: 00:37 (`37 0 * * *`).
