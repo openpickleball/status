@@ -23,7 +23,7 @@ No other team gets access to this repository, not even triage: the triage role c
 Upptime opens an incident on its own when a check fails. Post one by hand when something is wrong that the checks can't see, such as wrong ratings or slow email.
 
 1. Open an issue in this repository. Title it with what people notice, in plain words, for example "Rating updates are delayed". The page shows the title and the comments, not the issue's body.
-2. Add the label `status` and the label for each affected component: `results-api`, `ratings-api`, `rating-updates`, `web-app`, or `developer-site`. Create a component label the first time it is needed.
+2. Add the label `status` and the label for each affected component: `results-api`, `ratings-api`, `rating-updates`, `web-app`, `partner-docs`, or `developer-site`. Create a component label the first time it is needed.
 3. Lock the conversation right away (Lock conversation, in the issue's sidebar). The page shows every comment on the issue, so an unlocked issue lets anyone post on the status page.
 4. Post the first update as a comment: the effect on players, organizers, and partners. Post each later update as a comment too: what is known, what is being done, and when the next update comes. Never include a hostname, version, error message, stack trace, or anything about a player.
 
