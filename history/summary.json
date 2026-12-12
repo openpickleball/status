@@ -1,6 +1,6 @@
 [
   {
-    "name": "Results API",
+    "name": "API",
     "url": "https://api.openpb.org/api/v1/health/ready",
     "icon": "https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg",
     "slug": "results-api",
@@ -10,31 +10,11 @@
     "uptimeWeek": "99.96%",
     "uptimeMonth": "99.96%",
     "uptimeYear": "99.96%",
-    "time": 350,
-    "timeDay": 322,
-    "timeWeek": 350,
-    "timeMonth": 350,
-    "timeYear": 350,
-    "dailyMinutesDown": {
-      "2026-12-08": 2
-    }
-  },
-  {
-    "name": "Ratings API",
-    "url": "https://api.openpb.org/api/v1/health/ready",
-    "icon": "https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg",
-    "slug": "ratings-api",
-    "status": "up",
-    "uptime": "99.97%",
-    "uptimeDay": "100.00%",
-    "uptimeWeek": "99.97%",
-    "uptimeMonth": "99.97%",
-    "uptimeYear": "99.97%",
-    "time": 178,
-    "timeDay": 120,
-    "timeWeek": 178,
-    "timeMonth": 178,
-    "timeYear": 178,
+    "time": 344,
+    "timeDay": 308,
+    "timeWeek": 344,
+    "timeMonth": 344,
+    "timeYear": 344,
     "dailyMinutesDown": {
       "2026-12-08": 2
     }
@@ -50,11 +30,11 @@
     "uptimeWeek": "99.97%",
     "uptimeMonth": "99.97%",
     "uptimeYear": "99.97%",
-    "time": 306,
-    "timeDay": 156,
-    "timeWeek": 306,
-    "timeMonth": 306,
-    "timeYear": 306,
+    "time": 290,
+    "timeDay": 149,
+    "timeWeek": 290,
+    "timeMonth": 290,
+    "timeYear": 290,
     "dailyMinutesDown": {
       "2026-12-08": 2
     }
@@ -70,11 +50,11 @@
     "uptimeWeek": "99.97%",
     "uptimeMonth": "99.97%",
     "uptimeYear": "99.97%",
-    "time": 215,
-    "timeDay": 339,
-    "timeWeek": 215,
-    "timeMonth": 215,
-    "timeYear": 215,
+    "time": 211,
+    "timeDay": 255,
+    "timeWeek": 211,
+    "timeMonth": 211,
+    "timeYear": 211,
     "dailyMinutesDown": {
       "2026-12-08": 2
     }
@@ -90,11 +70,11 @@
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 212,
-    "timeDay": 271,
-    "timeWeek": 212,
-    "timeMonth": 212,
-    "timeYear": 212,
+    "time": 268,
+    "timeDay": 383,
+    "timeWeek": 268,
+    "timeMonth": 268,
+    "timeYear": 268,
     "dailyMinutesDown": {}
   },
   {
@@ -108,11 +88,11 @@
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 234,
-    "timeDay": 259,
-    "timeWeek": 234,
-    "timeMonth": 234,
-    "timeYear": 234,
+    "time": 241,
+    "timeDay": 272,
+    "timeWeek": 241,
+    "timeMonth": 241,
+    "timeYear": 241,
     "dailyMinutesDown": {}
   }
 ]
