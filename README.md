@@ -4,7 +4,7 @@ The public status page for OPEN, the Open Pickleball Evaluation Network, at [sta
 
 The page shows whether each public part of OPEN is up, degraded, or down, and lists incidents and maintenance notices. It runs on [Upptime](https://upptime.js.org), which uses GitHub Actions and GitHub Pages, outside OPEN's own hosting, so it keeps working while OPEN is down. The decision is recorded in the backend repository (issue [openpickleball/backend#139](https://github.com/openpickleball/backend/issues/139)).
 
-OPEN is not yet launched. Until it opens to players, the page is a preview.
+OPEN is in a pilot. Every rating is a demonstration rating.
 
 How to post an incident or a maintenance notice, who may post them, and how alerts work: [docs/operations.md](docs/operations.md).
 

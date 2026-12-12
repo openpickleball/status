@@ -11,16 +11,11 @@ repo: status
 # Every check runs every 5 minutes, the shortest GitHub Actions schedule.
 # Each component shows up, degraded, or down.
 sites:
-  # Both API components read the backend readiness check. It answers 200
-  # when the API can serve requests and 503 when it cannot.
-  - name: Results API
+  # The API component reads the backend readiness check. It answers 200 when
+  # the API can serve requests and 503 when it cannot. The slug stays
+  # results-api, from the component's earlier name, to keep its history.
+  - name: API
     slug: results-api
-    url: https://api.openpb.org/api/v1/health/ready
-    expectedStatusCodes:
-      - 200
-    icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
-  - name: Ratings API
-    slug: ratings-api
     url: https://api.openpb.org/api/v1/health/ready
     expectedStatusCodes:
       - 200
@@ -65,13 +60,15 @@ secrets:
 status-website:
   cname: status.openpb.org
   logoUrl: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
-  name: OPEN status (not yet launched)
-  introTitle: "**Not yet launched.** OPEN is not open to players yet."
+  name: OPEN status
+  introTitle: "**OPEN is in a pilot.** Every rating is a demonstration rating."
   introMessage: >-
-    This page is a preview of the status of OPEN, the Open Pickleball
-    Evaluation Network. Until OPEN opens to players, an outage here affects
-    testing only. Incidents and maintenance notices are posted in the
+    This page shows whether each public part of OPEN, the Open Pickleball
+    Evaluation Network, is working. Incidents and planned maintenance are
+    posted in the
     [status repository](https://github.com/openpickleball/status/issues).
+    To build with OPEN, see the [partner docs](https://partner.openpb.org)
+    and the [developer site](https://dev.openpb.org).
   navbar:
     - title: Status
       href: /
