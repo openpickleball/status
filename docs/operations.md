@@ -7,7 +7,8 @@ How the OPEN status page works, how to post an incident or a maintenance notice,
 - Every 5 minutes, the Uptime CI workflow checks each component in `.upptimerc.yml` and commits the result to `history/`. The page at [status.openpb.org](https://status.openpb.org) is a static site built from those stored results, so it keeps working while OPEN is down, and visitors never reach the checks.
 - Each component is up, degraded, or down. Nothing else about OPEN's services is public: no hostnames other than the public URLs, no versions, no error details, and never a database, cache, worker, host, or region.
 - When a check fails, Upptime opens an issue in this repository for that component, labeled `status` and the component's slug, and closes it when the component is back. That issue is the public incident. Upptime locks it, so only people with write access can add updates.
-- Until OPEN opens to players (openpickleball/backend#68), the page is labeled "not yet launched". Remove the label from `status-website` in `.upptimerc.yml` in the same week OPEN opens.
+- Each component has its own check. Two components never share a URL, because they would always go up and down together and one of them would tell visitors nothing.
+- OPEN is in a pilot (openpickleball/backend#68), and the page says that every rating is a demonstration rating. Change that wording in `status-website` in `.upptimerc.yml`, and in the README, when official ratings open (openpickleball/backend#548).
 
 ## Who may post
 
@@ -23,20 +24,38 @@ No other team gets access to this repository, not even triage: the triage role c
 Upptime opens an incident on its own when a check fails. Post one by hand when something is wrong that the checks can't see, such as wrong ratings or slow email.
 
 1. Open an issue in this repository. Title it with what people notice, in plain words, for example "Rating updates are delayed". The page shows the title and the comments, not the issue's body.
-2. Add the label `status` and the label for each affected component: `results-api`, `ratings-api`, `rating-updates`, `web-app`, `partner-docs`, or `developer-site`. Create a component label the first time it is needed.
+2. Add the label `status` and the label for each affected component: `results-api` (the API component), `rating-updates`, `web-app`, `partner-docs`, or `developer-site`. Create a component label the first time it is needed.
 3. Lock the conversation right away (Lock conversation, in the issue's sidebar). The page shows every comment on the issue, so an unlocked issue lets anyone post on the status page.
 4. Post the first update as a comment: the effect on players, organizers, and partners. Post each later update as a comment too: what is known, what is being done, and when the next update comes. Never include a hostname, version, error message, stack trace, or anything about a player.
 
 Upptime treats an open issue with `status` and a component's label as that component's incident. If the component's check goes down and then recovers while your issue is open, Upptime comments on your issue and closes it. Reopen it if the problem is not over.
-5. When it is fixed, post a last comment that says so and close the issue.
+5. When it is fixed, post a last comment that says so and close the issue. Use the [incident note template](#incident-note-template) for that comment, or add the note later if the cause is not known yet.
 
 For a security incident, follow the backend's incident response plan (`docs/security/incident-response.md` in openpickleball/backend) first. Its disclosure decision says what may be posted here, and when.
 
+### Incident note template
+
+Every incident gets a note that says what happened, including the ones Upptime opens and closes on its own. Post it within two working days of the incident ending, as the last comment on the issue:
+
+```
+**What happened:** <one or two plain sentences, with start and end times in UTC>
+
+**Impact:** <who was affected and what they could not do>
+
+**Fix:** <what ended it, and what will stop it happening again>
+```
+
+- Keep the blank lines between the three parts, because the status page joins lines without them.
+- If the issue is already closed, add the note there. People with write access can comment on a closed or locked issue.
+- A false alarm still gets a short note that says it was one.
+- Write for players, organizers, and partners. Leave out hostnames, versions, error messages, and anything about a player.
+- For a security incident, wait for the disclosure decision before you post a note.
+
 ## Post a maintenance notice
 
-A maintenance notice tells people about planned work. During the window, Upptime does not open incidents for the components it names.
+A maintenance notice tells people about planned work. During the window, Upptime does not open incidents for the components it names. When the work is planned, post the notice at least a day ahead.
 
-1. Open an issue in this repository, titled with what will happen, for example "Planned maintenance: Results API and Ratings API".
+1. Open an issue in this repository, titled with what will happen, for example "Planned maintenance: API".
 2. Add the label `maintenance`.
 3. Start the body with this block (times in UTC, ISO 8601):
 
@@ -44,7 +63,7 @@ A maintenance notice tells people about planned work. During the window, Upptime
    <!--
    start: 2027-01-15T02:00:00Z
    end: 2027-01-15T03:00:00Z
-   expectedDown: results-api, ratings-api
+   expectedDown: results-api
    expectedDegraded: rating-updates
    -->
    ```
