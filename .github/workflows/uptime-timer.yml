@@ -1,0 +1,61 @@
+# Starts Uptime CI every 5 minutes. GitHub starts this repository's scheduled
+# runs hours late (openpickleball/backend#544), so this workflow waits 5 minutes
+# on an environment's wait timer, starts Uptime CI, and starts itself again.
+# No runner is held during the wait. See docs/operations.md, "The check timer".
+
+name: Uptime timer
+on:
+  schedule:
+    # Only restarts the timer if it ever stops.
+    - cron: "9,29,49 * * * *"
+  workflow_dispatch:
+permissions: {}
+# One timer at a time: one run waits, and at most one more is pending. Not the
+# group Uptime CI and the daily workflows share, which the wait would block.
+concurrency:
+  group: uptime-timer
+  cancel-in-progress: false
+jobs:
+  tick:
+    name: Wait, then start the checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: uptime-timer
+      deployment: false
+    permissions:
+      actions: write # start the two workflows, and read the wait timer
+    steps:
+      - name: Start Uptime CI and the next wait
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Prints only a successful try's output: a failed `gh api` prints its
+          # error body to stdout.
+          retry() {
+            local delay out
+            for delay in 5 15 0; do
+              if out=$("$@"); then
+                printf '%s\n' "$out"
+                return 0
+              fi
+              sleep "$delay"
+            done
+            echo "::error::Failed: $*" >&2
+            return 1
+          }
+
+          # Without the wait timer this workflow would restart itself nonstop.
+          wait=$(retry gh api "repos/$GH_REPO/environments/uptime-timer" \
+            --jq '[.protection_rules[] | select(.type == "wait_timer") | .wait_timer] | add // 0')
+          if ! [ "$wait" -ge 5 ]; then
+            echo "::error::The uptime-timer environment needs a 5 minute wait timer. Stopping."
+            exit 1
+          fi
+
+          # Start the next wait even when the checks could not be started.
+          failed=0
+          retry gh workflow run uptime.yml --ref main || failed=1
+          retry gh workflow run uptime-timer.yml --ref main || failed=1
+          exit "$failed"
