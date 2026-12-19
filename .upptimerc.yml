@@ -30,6 +30,27 @@ sites:
       - 200
     __dangerous__body_degraded: '"status": "delayed"'
     icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
+  # The public email status (openpickleball/backend#605). It always answers
+  # 200; its status is "delayed" when an email waits too long to be sent,
+  # which shows here as degraded.
+  - name: Email
+    slug: email
+    url: https://api.openpb.org/api/v1/status/email
+    expectedStatusCodes:
+      - 200
+    __dangerous__body_degraded: '"status": "delayed"'
+    icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
+  # The public webhook status (openpickleball/backend#605). It always answers
+  # 200; its status is "delayed" when OPEN stops sending events to partners,
+  # which shows here as degraded. A partner's own slow receiver does not
+  # count.
+  - name: Webhooks
+    slug: webhooks
+    url: https://api.openpb.org/api/v1/status/webhooks
+    expectedStatusCodes:
+      - 200
+    __dangerous__body_degraded: '"status": "delayed"'
+    icon: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
   - name: Web app
     slug: web-app
     url: https://app.openpb.org
