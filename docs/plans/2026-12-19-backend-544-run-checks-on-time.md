@@ -35,4 +35,4 @@ Workflow, then script tests with a stub `gh`, then docs.
 
 ## Proof
 
-`actionlint`, the script against a stub `gh` (good timer, no timer, short timer, failed check dispatch, failed self-start), and the guard's query against the real API.
+`actionlint`, the script against a stub `gh` (good timer, no timer, short timer, failed check dispatch, failed self-start, a timer read that fails once and then works, one that always fails), and the guard's query against the real API.

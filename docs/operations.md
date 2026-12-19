@@ -91,7 +91,7 @@ Upptime closes the issue when the end time passes. If the work ends early, close
 ## Workflows and permissions
 
 - The workflows run with the repository's own `GITHUB_TOKEN`. No personal access token is needed. Each workflow reads only at the top level, and each job is given only what it needs: `contents: write` to commit results, `pages: write` and `id-token: write` only in the deploy jobs that publish the page, and `issues: write` for the jobs that run the status check (uptime, response time, and setup), which open and close incidents and close finished maintenance notices. The summary job only reads issues.
-- Uptime CI runs every 5 minutes, at 1, 6, 11, and so on past the hour (`1-59/5 * * * *`). The daily workflows run at odd minutes. No schedule starts at the top of the hour, when GitHub starts the most scheduled runs and delays or drops some (openpickleball/backend#544). Times are UTC:
+- The Uptime timer workflow starts Uptime CI about every 5 minutes (see [The check timer](#the-check-timer)). Uptime CI also keeps its own schedule (`1-59/5 * * * *`) as a fallback, which GitHub runs hours late. The daily workflows run at odd minutes. No schedule starts at the top of the hour, when GitHub starts the most scheduled runs and delays or drops some (openpickleball/backend#544). Times are UTC:
   - Response Time CI: 23:17 (`17 23 * * *`).
   - Summary CI: 00:23 (`23 0 * * *`).
   - Graphs CI: 00:37 (`37 0 * * *`).
@@ -103,6 +103,16 @@ Upptime closes the issue when the end time passes. If the work ends early, close
 - Every action is pinned to a full commit SHA, with its version in a comment.
 - The organization allows only the actions on its allowed list, and requires SHA pins. `upptime/uptime-monitor` must be on that list, at the SHA the workflows pin. The GitHub Pages actions are GitHub-owned, which the organization allows. A run that fails at startup, with no jobs, usually means an action is missing from the list. A change to a pinned SHA needs the same change on that list before it merges.
 - GitHub Pages uses GitHub Actions as its source (Settings, Pages, Build and deployment), with the custom domain `status.openpb.org` set there. The `CNAME` file is not what sets the domain for an Actions deployment. If the `github-pages` environment has deployment branch rules, they must allow `main`.
+
+## The check timer
+
+GitHub starts this repository's scheduled runs hours late (openpickleball/backend#544), so `uptime-timer.yml` keeps the time instead. Each run waits 5 minutes on the wait timer of the `uptime-timer` environment, starts Uptime CI, and starts itself again. It uses the repository's own `GITHUB_TOKEN`, and no runner is held during the wait.
+
+- **Set up, once, before the workflow first runs.** A repository admin creates the environment with its timer: `gh api -X PUT repos/openpickleball/status/environments/uptime-timer -F wait_timer=5`. If the timer is missing or shorter than 5 minutes, the workflow fails and stops, so it can never restart itself without a pause.
+- **Start:** `gh workflow run uptime-timer.yml -R openpickleball/status`. Starting it twice is harmless: only one timer runs at a time, and an extra run shows as cancelled.
+- **Stop:** `gh workflow disable uptime-timer.yml -R openpickleball/status`, then cancel the waiting run. `gh workflow enable` and a start bring it back.
+- **If it stops on its own,** its schedule starts it again, but that can take hours. Start it by hand.
+- **Measure:** `gh run list -R openpickleball/status -w uptime.yml -L 400 --json createdAt,event`. No gap should be over 15 minutes.
 
 ## Upgrading Upptime
 
