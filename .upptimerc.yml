@@ -82,7 +82,7 @@ status-website:
   cname: status.openpb.org
   logoUrl: https://raw.githubusercontent.com/openpickleball/brand-assets/main/icons/open-icon.svg
   name: OPEN status
-  introTitle: "**OPEN is in a pilot.** Every rating is a demonstration rating."
+  introTitle: "**OPEN's pilot hasn't opened yet.** Every rating is a demonstration rating."
   introMessage: >-
     This page shows whether each public part of OPEN, the Open Pickleball
     Evaluation Network, is working. Incidents and planned maintenance are

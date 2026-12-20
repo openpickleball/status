@@ -8,7 +8,7 @@ How the OPEN status page works, how to post an incident or a maintenance notice,
 - Each component is up, degraded, or down. Nothing else about OPEN's services is public: no hostnames other than the public URLs, no versions, no error details, and never a database, cache, worker, host, or region.
 - When a check fails, Upptime opens an issue in this repository for that component, labeled `status` and the component's slug, and closes it when the component is back. That issue is the public incident. Upptime locks it, so only people with write access can add updates.
 - Each component has its own check. Two components never share a URL, because they would always go up and down together and one of them would tell visitors nothing.
-- OPEN is in a pilot (openpickleball/backend#68), and the page says that every rating is a demonstration rating. Change that wording in `status-website` in `.upptimerc.yml`, and in the README, when official ratings open (openpickleball/backend#548).
+- OPEN's pilot hasn't opened yet, and the page says so. It also says that every rating is a demonstration rating. Change the wording in `status-website` in `.upptimerc.yml`, in the README, and here when the pilot opens, on the opening date posted on openpickleball/.github#63, and again when official ratings open (openpickleball/backend#548). Until official ratings open, every version keeps "Every rating is a demonstration rating".
 
 ## Who may post
 
