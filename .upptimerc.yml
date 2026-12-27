@@ -90,6 +90,10 @@ status-website:
     [status repository](https://github.com/openpickleball/status/issues).
     To build with OPEN, see the [partner docs](https://partner.openpb.org)
     and the [developer site](https://dev.openpb.org).
+    OPEN also publishes its
+    [network stats](https://api.openpb.org/api/v1/status/network) as raw data
+    (JSON). The developer site explains
+    [what the numbers mean](https://dev.openpb.org/network-health/#network-stats).
   navbar:
     - title: Status
       href: /
