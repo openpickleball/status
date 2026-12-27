@@ -4,7 +4,7 @@ How the OPEN status page works, how to post an incident or a maintenance notice,
 
 ## How it works
 
-- Every 5 minutes, the Uptime CI workflow checks each component in `.upptimerc.yml` and commits the result to `history/`. The page at [status.openpb.org](https://status.openpb.org) is a static site built from those stored results, so it keeps working while OPEN is down, and visitors never reach the checks.
+- Every 5 minutes, the Uptime CI workflow checks each component in `.upptimerc.yml`. It commits to `history/` only when a component's status changes, and the daily Response Time CI run commits there too. So `lastUpdated` in `history/` does not show when the last check ran: the list of Uptime CI runs does. The page at [status.openpb.org](https://status.openpb.org) is a static site built from those stored results, so it keeps working while OPEN is down, and visitors never reach the checks.
 - Each component is up, degraded, or down. Nothing else about OPEN's services is public: no hostnames other than the public URLs, no versions, no error details, and never a database, cache, worker, host, or region.
 - When a check fails, Upptime opens an issue in this repository for that component, labeled `status` and the component's slug, and closes it when the component is back. That issue is the public incident. Upptime locks it, so only people with write access can add updates.
 - Each component has its own check. Two components never share a URL, because they would always go up and down together and one of them would tell visitors nothing.
