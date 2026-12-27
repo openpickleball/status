@@ -4,7 +4,7 @@ How the OPEN status page works, how to post an incident or a maintenance notice,
 
 ## How it works
 
-- Every 5 minutes, the Uptime CI workflow checks each component in `.upptimerc.yml` and commits the result to `history/`. The page at [status.openpb.org](https://status.openpb.org) is a static site built from those stored results, so it keeps working while OPEN is down, and visitors never reach the checks.
+- Every 5 minutes, the Uptime CI workflow checks each component in `.upptimerc.yml`. It commits to `history/` only when a component's status changes, and the daily Response Time CI run commits there too. So `lastUpdated` in `history/` does not show when the last check ran: the list of Uptime CI runs does. The page at [status.openpb.org](https://status.openpb.org) is a static site built from those stored results, so it keeps working while OPEN is down, and visitors never reach the checks.
 - Each component is up, degraded, or down. Nothing else about OPEN's services is public: no hostnames other than the public URLs, no versions, no error details, and never a database, cache, worker, host, or region.
 - When a check fails, Upptime opens an issue in this repository for that component, labeled `status` and the component's slug, and closes it when the component is back. That issue is the public incident. Upptime locks it, so only people with write access can add updates.
 - Each component has its own check. Two components never share a URL, because they would always go up and down together and one of them would tell visitors nothing.
@@ -112,7 +112,7 @@ GitHub starts this repository's scheduled runs hours late (openpickleball/backen
 - **Start:** `gh workflow run uptime-timer.yml -R openpickleball/status`. Starting it twice is harmless: only one timer runs at a time, and an extra run shows as cancelled.
 - **Stop:** `gh workflow disable uptime-timer.yml -R openpickleball/status`, then cancel the waiting run. `gh workflow enable` and a start bring it back.
 - **If it stops on its own,** its schedule starts it again, but that can take hours. Start it by hand.
-- **Measure:** `gh run list -R openpickleball/status -w uptime.yml -L 400 --json createdAt,event`. No gap should be over 15 minutes.
+- **Measure:** list when each check's job started: `for id in $(gh run list -R openpickleball/status -w uptime.yml -L 288 --json databaseId --jq '.[].databaseId'); do gh api "repos/openpickleball/status/actions/runs/$id/jobs" --jq '.jobs[0].started_at'; done`. Don't use a run's `createdAt`: it hides the time a check waited for GitHub to start its job. Most gaps are 5 to 6 minutes. A gap of up to about 50 minutes is accepted when GitHub was late to start a job and the timer went on by itself. A gap with another cause, or a timer that stopped, is a fault. OPEN's backend raises a Sentry alert when no check has succeeded for over 60 minutes (openpickleball/backend ADR 0112).
 
 ## Upgrading Upptime
 

@@ -8,7 +8,8 @@
 owner: openpickleball
 repo: status
 
-# Every check runs every 5 minutes, the shortest GitHub Actions schedule.
+# Every check runs about every 5 minutes. The check timer starts them, not
+# GitHub's schedule (docs/operations.md, "The check timer").
 # Each component shows up, degraded, or down.
 sites:
   # The API component reads the backend readiness check. It answers 200 when
