@@ -112,7 +112,7 @@ GitHub starts this repository's scheduled runs hours late (openpickleball/backen
 - **Start:** `gh workflow run uptime-timer.yml -R openpickleball/status`. Starting it twice is harmless: only one timer runs at a time, and an extra run shows as cancelled.
 - **Stop:** `gh workflow disable uptime-timer.yml -R openpickleball/status`, then cancel the waiting run. `gh workflow enable` and a start bring it back.
 - **If it stops on its own,** its schedule starts it again, but that can take hours. Start it by hand.
-- **Measure:** `gh run list -R openpickleball/status -w uptime.yml -L 400 --json createdAt,event`. No gap should be over 15 minutes.
+- **Measure:** list when each check's job started: `for id in $(gh run list -R openpickleball/status -w uptime.yml -L 288 --json databaseId --jq '.[].databaseId'); do gh api "repos/openpickleball/status/actions/runs/$id/jobs" --jq '.jobs[0].started_at'; done`. Don't use a run's `createdAt`: it hides the time a check waited for GitHub to start its job. Most gaps are 5 to 6 minutes. A gap of up to about 50 minutes is accepted when GitHub was late to start a job and the timer went on by itself. A gap with another cause, or a timer that stopped, is a fault. OPEN's backend raises a Sentry alert when no check has succeeded for over 60 minutes (openpickleball/backend ADR 0112).
 
 ## Upgrading Upptime
 
