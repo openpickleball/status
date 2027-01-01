@@ -121,7 +121,20 @@ Upptime's own template update and self-update workflows are left out, because th
 1. Read the release notes of [upptime/uptime-monitor](https://github.com/upptime/uptime-monitor/releases) and compare the [template's workflows](https://github.com/upptime/upptime/tree/master/.github/workflows) with the ones here.
 2. In a pull request, update the pinned SHAs and version comments, and carry over any change the new version needs. Keep the schedules here (see "Workflows and permissions"), not the template's top-of-the-hour times.
 
-The page itself is built from the `@upptime/status-page` npm package, which the site command installs at its latest version on every build. Upptime has no way to pin it.
+The page itself is upgraded separately: see [The page build](#the-page-build).
+
+## The page build
+
+The site and setup workflows build the page from `status-page/`, not with Upptime's `site` command. That command installs the latest `@upptime/status-page` on every build and cannot pin or patch it.
+
+- `package.json` and `package-lock.json` pin `@upptime/status-page` and everything it is built with.
+- `patches/` holds the changes to the package. The incident page cleans the HTML in comments, because anyone with a GitHub account can write one, and shows only issues labeled `status` or `maintenance`. A patch that no longer fits the package stops the build.
+- `build.ts` applies the patches, builds the page, and adds a content security policy. A new outside script, image host, or API needs a change to that policy.
+- `page.test.ts` opens the built page in Chrome with a stub GitHub API. It fails if a comment's HTML runs. A failed build or test stops the deployment, and the page that is already live stays up.
+
+To run it, with Node.js 24 and Google Chrome installed: `cd status-page && npm ci --ignore-scripts && npm run build && npm test`.
+
+To upgrade the page, change the `@upptime/status-page` version in `package.json`, run `npm install --ignore-scripts`, fix any patch that no longer applies, and run the build and tests before you open the pull request.
 
 ## License
 

@@ -1,0 +1,20 @@
+--- a/src/routes/_layout.svelte
++++ b/src/routes/_layout.svelte
+@@ -19,17 +19,6 @@
+   {:else}
+     <!-- https://caniuse.com/prefers-color-scheme -->
+     <!-- https://web.dev/prefers-color-scheme/ -->
+-    <script>
+-      // If `prefers-color-scheme` is not supported, fall back to light mode.
+-      // In this case, light.css will be downloaded with `highest` priority.
+-      if (typeof window !== "undefined" && typeof document !== "undefined" && "matchMedia" in window && window.matchMedia('(prefers-color-scheme: dark)').media === 'not all') {
+-        document.documentElement.style.display = 'none';
+-        document.head.insertAdjacentHTML(
+-          'beforeend',
+-          '<link rel="stylesheet" href={`${config.path}/themes/light.css`} onload="document.documentElement.style.display = \'\'">',
+-        );
+-      }
+-    </script>
+     <link
+       rel="stylesheet"
+       href={`${config.path}/themes/light.css`}

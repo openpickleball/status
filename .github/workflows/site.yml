@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - "assets/**"
+      - "status-page/**"
   schedule:
     - cron: "43 1 * * *"
   repository_dispatch:
@@ -31,16 +32,23 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.head_ref || github.ref_name }}
-      - name: Generate site
-        uses: upptime/uptime-monitor@74f0683383384927e064d76a5f21f340d6af36fc # v1.46.5
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          command: "site"
-        env:
-          GH_PAT: ${{ github.token }}
+          node-version: "24"
+      - name: Install the pinned page packages
+        run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: status-page
+      - name: Build the page
+        run: npm run build
+        working-directory: status-page
+      - name: Test the page
+        run: npm test
+        working-directory: status-page
       - name: Upload the page for GitHub Pages
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: "site/status-page/__sapper__/export/"
+          path: "status-page/site/__sapper__/export/"
 
   deploy:
     name: Deploy to GitHub Pages

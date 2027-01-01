@@ -1,0 +1,86 @@
+--- a/src/components/Incident.svelte
++++ b/src/components/Incident.svelte
+@@ -1,15 +1,15 @@
+ <script>
+   import Loading from "../components/Loading.svelte";
+   import { onMount } from "svelte";
+-  import snarkdown from "snarkdown";
+   import config from "../data/config.json";
+   import { cachedResponse, createOctokit, handleError } from "../utils/createOctokit";
++  import { renderComment } from "../utils/renderComment";
+ 
+   export let number;
+ 
+-  let md = snarkdown;
+   let loading = true;
+   let loadingIncident = true;
++  let notFound = false;
+ 
+   const octokit = createOctokit();
+   const owner = config.owner;
+@@ -30,6 +30,12 @@
+           })
+         )
+       ).data;
++      // Only people with write access can add a label, so a label is what makes
++      // an issue an incident or a maintenance notice.
++      if (!incident.labels.some(({ name }) => name === "status" || name === "maintenance")) {
++        notFound = true;
++        return;
++      }
+       incident.metadata = {};
+       if (incident.body.includes("<!--")) {
+         const summary = incident.body.split("<!--")[1].split("-->")[0];
+@@ -67,7 +73,9 @@
+ </svelte:head>
+ 
+ <h2>
+-  {#if loadingIncident}
++  {#if notFound}
++    No incident or maintenance notice has this number.
++  {:else if loadingIncident}
+     {config.i18n.incidentDetails}
+   {:else}
+     {incident.title}
+@@ -84,7 +92,11 @@
+ </h2>
+ 
+ <section>
+-  {#if loading}
++  {#if notFound}
++    <p>
++      <a href={`https://github.com/${config.owner}/${config.repo}/issues`}>See all incidents on GitHub</a>
++    </p>
++  {:else if loading}
+     <Loading />
+   {:else}
+     <div class="f">
+@@ -128,7 +140,7 @@
+     {#each comments as comment}
+       <article>
+         <p>
+-          {@html md(comment.body)}
++          {@html renderComment(comment.body)}
+         </p>
+         <div>
+           {@html config.i18n.incidentCommentSummary
+--- /dev/null
++++ b/src/utils/renderComment.js
+@@ -0,0 +1,17 @@
++import DOMPurify from "dompurify";
++import snarkdown from "snarkdown";
++
++/**
++ * Render an issue comment as HTML that is safe to put in the page. Anyone with
++ * a GitHub account can write a comment, and snarkdown passes HTML and
++ * "javascript:" links through, so only text formatting and web links are kept.
++ * @param {string} body - Comment body, in Markdown
++ */
++export const renderComment = (body) =>
++  DOMPurify.sanitize(snarkdown(body || ""), {
++    ALLOWED_TAGS: ["a", "blockquote", "br", "code", "em", "h1", "h2", "h3", "h4", "h5", "h6", "hr", "li", "ol", "pre", "strong", "ul"],
++    ALLOWED_ATTR: ["href"],
++    ALLOW_ARIA_ATTR: false,
++    ALLOW_DATA_ATTR: false,
++    ALLOWED_URI_REGEXP: /^https?:\/\//i,
++  });
